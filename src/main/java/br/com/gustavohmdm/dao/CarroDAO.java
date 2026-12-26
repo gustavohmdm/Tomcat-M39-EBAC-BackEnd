@@ -2,52 +2,122 @@ package br.com.gustavohmdm.dao;
 
 import java.util.List;
 
-import javax.ejb.Stateless;
+import javax.enterprise.context.ApplicationScoped;
 import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
 
 import br.com.gustavohmdm.domain.Carro;
+import br.com.gustavohmdm.util.JPAUtil;
 
-@Stateless
+@ApplicationScoped
 public class CarroDAO implements ICarroDAO {
-	
-	@PersistenceContext
-	private EntityManager entityManager;
-		
-	@Override
-	public Carro cadastrar(Carro carro) {
-		entityManager.persist(carro);
-		return carro;
-	}
 
-	@Override
-	public void excluir(Carro carro) {
-		if (entityManager.contains(carro)) {
-	           entityManager.remove(carro);
-	           } else {
-	            Carro managedCustomer = entityManager.find(Carro.class, carro.getId());
-	            if (managedCustomer != null) {
-	            	entityManager.remove(managedCustomer);
-	            }
-	        }
-		}
+    @Override
+    public Carro cadastrar(Carro carro) {
 
-	@Override
-	public Carro alterar(Carro carro)  {
-		Carro entity = entityManager.merge(carro);
-		return entity;
-	}
+        EntityManager em = JPAUtil.getEntityManager();
 
-	@Override
-	public Carro consultar(Long id) {
-		Carro entity = entityManager.find(Carro.class, id);
-		return entity;
-	}
-	
-	@Override
-	public List<Carro> listarTodos() {
-	    return entityManager
-	        .createQuery("SELECT c FROM Carro c", Carro.class)
-	        .getResultList();
-	}
+        try {
+            em.getTransaction().begin();
+
+            em.persist(carro);
+
+            em.getTransaction().commit();
+
+            return carro;
+
+        } catch (RuntimeException e) {
+
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+
+            throw e;
+
+        } finally {
+            em.close();
+        }
+    }
+
+    @Override
+    public void excluir(Carro carro) {
+
+        EntityManager em = JPAUtil.getEntityManager();
+
+        try {
+            em.getTransaction().begin();
+
+            Carro entidade = em.find(Carro.class, carro.getId());
+
+            if (entidade != null) {
+                em.remove(entidade);
+            }
+
+            em.getTransaction().commit();
+
+        } catch (RuntimeException e) {
+
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+
+            throw e;
+
+        } finally {
+            em.close();
+        }
+    }
+
+    @Override
+    public Carro alterar(Carro carro) {
+
+        EntityManager em = JPAUtil.getEntityManager();
+
+        try {
+            em.getTransaction().begin();
+
+            Carro entidade = em.merge(carro);
+
+            em.getTransaction().commit();
+
+            return entidade;
+
+        } catch (RuntimeException e) {
+
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+
+            throw e;
+
+        } finally {
+            em.close();
+        }
+    }
+
+    @Override
+    public Carro consultar(Long id) {
+
+        EntityManager em = JPAUtil.getEntityManager();
+
+        try {
+            return em.find(Carro.class, id);
+        } finally {
+            em.close();
+        }
+    }
+
+    @Override
+    public List<Carro> listarTodos() {
+
+        EntityManager em = JPAUtil.getEntityManager();
+
+        try {
+            return em.createQuery(
+                "SELECT c FROM Carro c", Carro.class
+            ).getResultList();
+
+        } finally {
+            em.close();
+        }
+    }
 }

@@ -3,4 +3,5 @@ br\com\gustavohmdm\service\CarroService.class
 br\com\gustavohmdm\dao\ICarroDAO.class
 br\com\gustavohmdm\domain\Carro.class
 br\com\gustavohmdm\service\ICarroService.class
+br\com\gustavohmdm\util\JPAUtil.class
 br\com\gustavohmdm\controller\CarroController.class

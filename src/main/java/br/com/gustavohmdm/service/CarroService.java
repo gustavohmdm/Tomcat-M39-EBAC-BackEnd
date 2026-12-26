@@ -2,13 +2,13 @@ package br.com.gustavohmdm.service;
 
 import java.util.List;
 
-import javax.ejb.Stateless;
+import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
 
 import br.com.gustavohmdm.dao.ICarroDAO;
 import br.com.gustavohmdm.domain.Carro;
 
-@Stateless
+@ApplicationScoped
 public class CarroService implements ICarroService {
 	
 	@Inject

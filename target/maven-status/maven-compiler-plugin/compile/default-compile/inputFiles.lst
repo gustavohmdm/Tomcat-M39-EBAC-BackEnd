@@ -1,6 +1,7 @@
-C:\Users\Win\Documents\EBAC\BackEnd\Atividades\M39-JSF\Projeto-JSF\src\main\java\br\com\gustavohmdm\controller\CarroController.java
-C:\Users\Win\Documents\EBAC\BackEnd\Atividades\M39-JSF\Projeto-JSF\src\main\java\br\com\gustavohmdm\domain\Carro.java
-C:\Users\Win\Documents\EBAC\BackEnd\Atividades\M39-JSF\Projeto-JSF\src\main\java\br\com\gustavohmdm\service\ICarroService.java
-C:\Users\Win\Documents\EBAC\BackEnd\Atividades\M39-JSF\Projeto-JSF\src\main\java\br\com\gustavohmdm\service\CarroService.java
-C:\Users\Win\Documents\EBAC\BackEnd\Atividades\M39-JSF\Projeto-JSF\src\main\java\br\com\gustavohmdm\dao\ICarroDAO.java
-C:\Users\Win\Documents\EBAC\BackEnd\Atividades\M39-JSF\Projeto-JSF\src\main\java\br\com\gustavohmdm\dao\CarroDAO.java
+C:\Users\Win\Documents\EBAC\BackEnd\Atividades\M39-JSF-Tomcat\Projeto-JSF-Tomcat\src\main\java\br\com\gustavohmdm\service\ICarroService.java
+C:\Users\Win\Documents\EBAC\BackEnd\Atividades\M39-JSF-Tomcat\Projeto-JSF-Tomcat\src\main\java\br\com\gustavohmdm\controller\CarroController.java
+C:\Users\Win\Documents\EBAC\BackEnd\Atividades\M39-JSF-Tomcat\Projeto-JSF-Tomcat\src\main\java\br\com\gustavohmdm\dao\ICarroDAO.java
+C:\Users\Win\Documents\EBAC\BackEnd\Atividades\M39-JSF-Tomcat\Projeto-JSF-Tomcat\src\main\java\br\com\gustavohmdm\domain\Carro.java
+C:\Users\Win\Documents\EBAC\BackEnd\Atividades\M39-JSF-Tomcat\Projeto-JSF-Tomcat\src\main\java\br\com\gustavohmdm\util\JPAUtil.java
+C:\Users\Win\Documents\EBAC\BackEnd\Atividades\M39-JSF-Tomcat\Projeto-JSF-Tomcat\src\main\java\br\com\gustavohmdm\service\CarroService.java
+C:\Users\Win\Documents\EBAC\BackEnd\Atividades\M39-JSF-Tomcat\Projeto-JSF-Tomcat\src\main\java\br\com\gustavohmdm\dao\CarroDAO.java
